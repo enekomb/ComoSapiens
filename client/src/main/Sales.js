@@ -25,20 +25,20 @@ return(<>
 <input onChange={(e)=>setInput(e.target.value)} value={input} className="salesT" type="text" name="salesT" placeholder="Order name"/>
 {sales.bread !== undefined ? 
                  <div className="check">
-                    <img src={sales.bread.img}/>
+                    <img src={sales.bread.img} alt={sales.bread.name}/>
                     <p>Bread: {sales.bread.name} {sales.bread.price}€</p>
                 </div>: <></>}
 
 {sales.meat !== undefined ? 
                 <div className="check">
-                    <img src={sales.meat.img}/>
+                    <img src={sales.meat.img} alt={sales.meat.name}/>
                     <p>Meat: {sales.meat.name} {sales.meat.price}€</p>
                 </div>: <></>}
 
 {sales.toppings !== undefined ? 
   sales.toppings.map(element => {
-      return(<div className="check">
-                <img src={element.img}/>
+      return(<div key={element.name} className="check">
+                <img src={element.img} alt={element.name}/>
                 <p>Topping: {element.name} {element.price}€</p>
              </div>)
   })
@@ -46,8 +46,8 @@ return(<>
 
 {sales.drinks !== undefined ? 
     sales.drinks.map(element => {
-        return(<div className="check">
-                <img src={element.img}/>
+        return(<div key={element.name} className="check">
+                <img src={element.img} alt={element.name}/>
                 <p>Drink: {element.name} {element.price}€</p>
             </div>)
     })
@@ -57,7 +57,7 @@ return(<>
 </>)
 
 function addDB() {
-    if (input == "") {
+    if (input === "") {
         alert("Name is required");
     } else {
         let objToBody = {

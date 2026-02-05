@@ -19,7 +19,7 @@ function Bread({total, product, sales, setSales}) {
                 {product.map((e) => {
                     return (
 
-                        <div  onClick={()=>setTotalPrice(e)} className="cards"  style={sales.bread!=undefined && e.name == sales.bread.name ? {backgroundColor: "blue"}: {}}>
+                        <div key={e.id} onClick={()=>setTotalPrice(e)} className="cards"  style={sales.bread!==undefined && e.name === sales.bread.name ? {backgroundColor: "blue"}: {}}>
                             <img src={e.img} alt={e.name} />
 
                             <h2>{e.name}</h2>

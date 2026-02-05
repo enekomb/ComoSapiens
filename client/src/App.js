@@ -40,7 +40,7 @@ function App() {
   }, [sales])
 
   useEffect(()=>{
-    if(products!=undefined){
+    if(products!==undefined){
       console.log(products)
       let toppings = products.filter((product) => {
         return product.type === "toppings"

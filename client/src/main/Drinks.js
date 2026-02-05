@@ -6,14 +6,14 @@ function Drinks({total, product, sales, setSales, aSelected, setASelected}) {
     
     function setTotalPrice(e ,i){
         let array = {...aSelected};
-        if(array[i] == false){
+        if(array[i] === false){
             array[i] = true
         } else {
             array[i] = false
         }
         setASelected(array)
         let obj = {...sales};
-        if(obj.drinks==undefined){
+        if(obj.drinks===undefined){
             obj.drinks = [{name: e.name, price: e.price, img: e.img}]
         } else {
             let foundPosition = -1;
@@ -41,7 +41,7 @@ function Drinks({total, product, sales, setSales, aSelected, setASelected}) {
                     
                     return (
 
-                        <div onClick={()=>setTotalPrice(e,i)} className="cards" style={aSelected[i] == true ? {backgroundColor: "blue"}: {}}>
+                        <div key={e.id} onClick={()=>setTotalPrice(e,i)} className="cards" style={aSelected[i] === true ? {backgroundColor: "blue"}: {}}>
                             <img src={e.img} alt={e.name} />
 
                             <h2>{e.name}</h2>
