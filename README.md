@@ -1,6 +1,14 @@
 # 🍔 ComoSapiens - Burger Order Management System
 
-A modern, full-stack web application for managing custom burger orders. ComoSapiens allows customers to build their perfect burger by choosing bread, meat, toppings, and drinks, with real-time price calculation and order tracking.
+![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Express.js](https://img.shields.io/badge/Express.js-404D59?style=for-the-badge&logo=express)
+![SQLite](https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white)
+
+## 💡 What is ComoSapiens?
+
+**ComoSapiens** is a modern, full-stack burger ordering platform that transforms the way customers build their perfect meal. The application provides an intuitive interface for selecting bread types, meats, toppings, and drinks, with real-time price calculation and seamless order management—all powered by a robust REST API and persistent database storage.
 
 ## 🚀 Tech Stack
 
@@ -17,6 +25,16 @@ A modern, full-stack web application for managing custom burger orders. ComoSapi
 - **React Router v6** - Client-side routing
 - **CSS3** - Modern styling
 
+## ✨ Key Features
+
+- 🍞 **Custom Burger Builder** - Choose from various bread types, meats, toppings, and drinks
+- 💰 **Real-time Price Calculation** - See your order total update as you make selections
+- 📦 **Order Management** - Submit and track custom orders with persistent storage
+- 📱 **Responsive Design** - Works seamlessly on desktop and mobile devices
+- 🔒 **Secure API** - Protected with Helmet.js and CORS configuration
+- 💾 **Database Persistence** - All products and orders stored in SQLite database
+- ⚡ **Fast & Lightweight** - Optimized performance with serverless database
+
 ## 📋 Prerequisites
 
 Before running this application, make sure you have:
@@ -27,9 +45,36 @@ Before running this application, make sure you have:
 
 If you're using Node.js v17 or higher on WSL/Linux, the client application includes the `--openssl-legacy-provider` flag to handle OpenSSL compatibility issues with older React applications.
 
-## 🔧 Installation
+## ⚡ Quick Start
 
-### Option 1: Consolidated Installation (Recommended)
+Get ComoSapiens up and running in just a few commands:
+
+```bash
+# Clone the repository
+git clone https://github.com/enekomb/ComoSapiens.git
+cd ComoSapiens
+
+# Install all dependencies (both API and Client)
+npm run install-all
+
+# Set up the database
+cd api
+npx prisma generate
+npx prisma migrate dev
+node prisma/seed.js
+cd ..
+
+# Start the application
+npm run dev
+```
+
+🎉 **That's it!** Open your browser to `http://localhost:3000` and start building burgers!
+
+## 📖 Detailed Installation & Usage
+
+### Installation Options
+
+#### Option 1: Consolidated Installation (Recommended)
 
 Install dependencies for both API and Client with a single command:
 
@@ -39,82 +84,109 @@ git clone https://github.com/enekomb/ComoSapiens.git
 cd ComoSapiens
 
 # Install all dependencies
-npm run install:all
+npm run install-all
 ```
 
-### Option 2: Manual Installation
+#### Option 2: Manual Installation
 
-### 1. Clone the repository
 ```bash
+# 1. Clone the repository
 git clone https://github.com/enekomb/ComoSapiens.git
 cd ComoSapiens
-```
 
-### 2. Backend Setup
-```bash
+# 2. Backend Setup
 cd api
 npm install
 cp .env.example .env
-```
 
-### 3. Database Setup
-Initialize the database and seed with sample data:
-```bash
+# 3. Database Setup
 npx prisma generate
 npx prisma migrate dev
 node prisma/seed.js
-```
 
-### 4. Frontend Setup
-```bash
+# 4. Frontend Setup
 cd ../client
 npm install
 ```
 
-## 🎯 Usage
+### Running the Application
 
-### Option 1: Using Root Scripts (Recommended)
+#### Option 1: Using Root Scripts (Recommended)
 
 Start both servers from the root directory:
 
 ```bash
-# Start API server only
-npm run start:api
+# Start both API and Client simultaneously
+npm run dev
 
-# Start client only
-npm run start:client
+# Or start individually:
+npm run start:api      # API server only (port 9000)
+npm run start:client   # Client only (port 3000)
 
-# Start both in development mode (runs in background)
-# Note: This uses Unix/WSL shell syntax and requires bash/sh
-npm run start:dev
-
-# Build client for production
+# Build for production
 npm run build:client
 ```
 
-> **Note for Windows users**: The `start:dev` script uses Unix-specific shell syntax (`&`). On Windows Command Prompt or PowerShell, use the individual `start:api` and `start:client` commands in separate terminals instead.
+> **Note**: The `dev` script uses `concurrently` which works on all platforms including Windows.
 
-### Option 2: Manual Startup
+#### Option 2: Manual Startup
 
-### Starting the Backend Server
 ```bash
+# Terminal 1 - API Server
 cd api
-npm start
-```
-The API server will run on `http://localhost:9000`
+npm start              # Runs on http://localhost:9000
 
-### Starting the Frontend Application
-```bash
+# Terminal 2 - Client App
 cd client
-npm start
+npm start              # Runs on http://localhost:3000
 ```
-The React app will run on `http://localhost:3000`
 
-### Building for Production
+## 🔐 Environment Setup
+
+### Environment Variables
+
+The API uses environment variables for configuration. A template file is provided:
+
 ```bash
-cd client
-npm run build
+# Create your .env file from the template
+cd api
+cp .env.example .env
 ```
+
+**`.env.example` includes:**
+```env
+# Database Configuration
+DATABASE_URL="file:./dev.db"
+
+# Server Configuration
+PORT=9000
+NODE_ENV=development
+```
+
+⚠️ **Important**: The `.env` file and `.db` files are excluded from Git via `.gitignore` to protect sensitive data.
+
+## 🛠️ Project Evolution
+
+ComoSapiens has undergone significant technical improvements to enhance maintainability and modern development practices:
+
+### 🗃️ Database Migration: MongoDB → SQLite
+- **Challenge**: Original implementation used MongoDB, which required additional infrastructure setup
+- **Solution**: Migrated to SQLite with Prisma ORM for a lightweight, serverless database solution
+- **Benefits**: 
+  - Zero configuration required
+  - Single file database (`.db`) 
+  - Perfect for development and small-to-medium deployments
+  - Type-safe database queries with Prisma
+
+### 🌍 Internationalization: Spanish → English
+- **Challenge**: Original codebase was written entirely in Spanish
+- **Solution**: Complete refactoring of all code, comments, and variable names to English
+- **Benefits**:
+  - International collaboration-ready
+  - Industry-standard codebase
+  - Better alignment with documentation and community resources
+
+These technical challenges demonstrate problem-solving capabilities, refactoring skills, and commitment to code quality and maintainability.
 
 ## 🐛 Troubleshooting
 
@@ -163,14 +235,6 @@ This application implements several security best practices:
 - **SQL Injection Protection**: Prisma ORM provides parameterized queries to prevent SQL injection attacks
 
 ⚠️ **Important**: Never commit your `.env` file. Always use `.env.example` as a template and keep your actual credentials private.
-
-## 🌟 Features
-
-- **Custom Burger Builder**: Choose from various bread types, meats, toppings, and drinks
-- **Real-time Price Calculation**: See your order total update as you make selections
-- **Order Management**: Submit and track custom orders
-- **Responsive Design**: Works seamlessly on desktop and mobile devices
-- **Database Persistence**: All products and orders are stored in a SQLite database
 
 ## 🛠 API Endpoints
 
