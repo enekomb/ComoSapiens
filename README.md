@@ -20,10 +20,29 @@ A modern, full-stack web application for managing custom burger orders. ComoSapi
 ## 📋 Prerequisites
 
 Before running this application, make sure you have:
-- **Node.js** (v14 or higher)
+- **Node.js** (v14 or higher, tested on v24)
 - **npm** (v6 or higher)
 
+### 🐧 WSL/Linux Users (Node v17+)
+
+If you're using Node.js v17 or higher on WSL/Linux, the client application includes the `--openssl-legacy-provider` flag to handle OpenSSL compatibility issues with older React applications.
+
 ## 🔧 Installation
+
+### Option 1: Consolidated Installation (Recommended)
+
+Install dependencies for both API and Client with a single command:
+
+```bash
+# Clone the repository
+git clone https://github.com/enekomb/ComoSapiens.git
+cd ComoSapiens
+
+# Install all dependencies
+npm run install:all
+```
+
+### Option 2: Manual Installation
 
 ### 1. Clone the repository
 ```bash
@@ -54,6 +73,26 @@ npm install
 
 ## 🎯 Usage
 
+### Option 1: Using Root Scripts (Recommended)
+
+Start both servers from the root directory:
+
+```bash
+# Start API server only
+npm run start:api
+
+# Start client only
+npm run start:client
+
+# Start both in development mode (runs in background)
+npm run start:dev
+
+# Build client for production
+npm run build:client
+```
+
+### Option 2: Manual Startup
+
 ### Starting the Backend Server
 ```bash
 cd api
@@ -73,6 +112,18 @@ The React app will run on `http://localhost:3000`
 cd client
 npm run build
 ```
+
+## 🐛 Troubleshooting
+
+### nodemon: not found
+If you encounter `sh: 1: nodemon: not found`, ensure dependencies are installed:
+```bash
+cd api
+npm install
+```
+
+### ERR_OSSL_EVP_UNSUPPORTED (Node v17+)
+The client scripts now include the `--openssl-legacy-provider` flag by default to handle OpenSSL compatibility with Node.js v17+. No additional configuration needed.
 
 ## 📁 Project Structure
 

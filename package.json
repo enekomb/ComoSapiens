@@ -1,0 +1,20 @@
+{
+  "name": "comosapiens",
+  "version": "1.0.0",
+  "description": "Burger Order Management System",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix api && npm install --prefix client",
+    "start:api": "npm start --prefix api",
+    "start:client": "npm start --prefix client",
+    "start:dev": "npm start --prefix api & npm start --prefix client",
+    "build:client": "npm run build --prefix client"
+  },
+  "keywords": [
+    "burger",
+    "order",
+    "management"
+  ],
+  "author": "",
+  "license": "ISC"
+}
