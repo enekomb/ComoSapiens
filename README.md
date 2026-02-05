@@ -65,7 +65,7 @@ node prisma/seed.js
 cd ..
 
 # Start the application
-npm run dev
+npm run start:dev
 ```
 
 🎉 **That's it!** Open your browser to `http://localhost:3000` and start building burgers!
