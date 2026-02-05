@@ -14,7 +14,7 @@ function Toppings({total, product, sales, setSales, selected, setSelected}) {
         setSelected(array)
         let obj = {...sales};
         if(obj.toppings===undefined){
-            obj.toppings = [{name: e.name, price: e.price, img: e.img}]
+            obj.toppings = [{id: e.id, name: e.name, price: e.price, img: e.img}]
         } else {
             let foundPosition = -1;
             obj.toppings.forEach((element, i) => {
@@ -26,7 +26,7 @@ function Toppings({total, product, sales, setSales, selected, setSelected}) {
             if (foundPosition !== -1){
                 obj.toppings.splice(foundPosition, 1)
             } else {
-                obj.toppings.push({name: e.name, price: e.price, img: e.img})
+                obj.toppings.push({id: e.id, name: e.name, price: e.price, img: e.img})
             }
         }
        

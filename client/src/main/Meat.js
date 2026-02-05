@@ -7,7 +7,7 @@ function Meat({total, product, sales, setSales}) {
     // {bread:{},meat:{},toppings:[],drinks:[]}
     function setTotalPrice(e){
         let obj = {...sales};
-        obj.meat = {name: e.name, price: e.price, img: e.img}
+        obj.meat = {id: e.id, name: e.name, price: e.price, img: e.img}
         setSales(obj);
 
     }

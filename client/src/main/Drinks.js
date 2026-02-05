@@ -14,7 +14,7 @@ function Drinks({total, product, sales, setSales, aSelected, setASelected}) {
         setASelected(array)
         let obj = {...sales};
         if(obj.drinks===undefined){
-            obj.drinks = [{name: e.name, price: e.price, img: e.img}]
+            obj.drinks = [{id: e.id, name: e.name, price: e.price, img: e.img}]
         } else {
             let foundPosition = -1;
             obj.drinks.forEach((element, i) => {
@@ -26,7 +26,7 @@ function Drinks({total, product, sales, setSales, aSelected, setASelected}) {
             if (foundPosition !== -1){
                 obj.drinks.splice(foundPosition, 1)
             } else {
-                obj.drinks.push({name: e.name, price: e.price, img: e.img})
+                obj.drinks.push({id: e.id, name: e.name, price: e.price, img: e.img})
             }
         }
        

@@ -36,8 +36,8 @@ return(<>
                 </div>: <></>}
 
 {sales.toppings !== undefined ? 
-  sales.toppings.map((element, index) => {
-      return(<div key={`topping-${index}`} className="check">
+  sales.toppings.map((element) => {
+      return(<div key={element.id} className="check">
                 <img src={element.img} alt={element.name}/>
                 <p>Topping: {element.name} {element.price}€</p>
              </div>)
@@ -45,8 +45,8 @@ return(<>
 : <></>}
 
 {sales.drinks !== undefined ? 
-    sales.drinks.map((element, index) => {
-        return(<div key={`drink-${index}`} className="check">
+    sales.drinks.map((element) => {
+        return(<div key={element.id} className="check">
                 <img src={element.img} alt={element.name}/>
                 <p>Drink: {element.name} {element.price}€</p>
             </div>)
