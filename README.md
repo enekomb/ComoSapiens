@@ -127,7 +127,7 @@ npm run start:client   # Client only (port 3000)
 npm run build:client
 ```
 
-> **Note for Windows users**: The `dev` script uses Unix-specific shell syntax (`concurrently`). It should work on Windows with Git Bash or WSL.
+> **Note**: The `dev` script uses `concurrently` which works on all platforms including Windows.
 
 #### Option 2: Manual Startup
 
