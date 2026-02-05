@@ -19,7 +19,6 @@ function App() {
   let [aSelected, setASelected] = useState([])
 
   useEffect(()=>{
-    debugger;
     let totalPrice = 0;
     if(sales.bread !== undefined){
       totalPrice += sales.bread.price;

@@ -36,7 +36,7 @@ function Toppings({total, product, sales, setSales, selected, setSelected}) {
     }
     return (
         <>
-        <h2 className="title">CHOOSE AL THE TOPPINGS YOU WANT</h2>
+        <h2 className="title">CHOOSE ALL THE TOPPINGS YOU WANT</h2>
             <div className="container">
                 {product.map((e, i) => {
                     

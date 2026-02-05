@@ -58,7 +58,7 @@ return(<>
 
 function addDB() {
     if (input == "") {
-        alert("El Nombre es obligatorio");
+        alert("Name is required");
     } else {
         let objToBody = {
             name: input,
@@ -83,13 +83,13 @@ function addDB() {
             })
             .then(function (response) {
                 if (
-                    response.mensaje === "Pedido registrado correctamente"
+                    response.message === "Order registered successfully"
                 ) {
-                    alert("TU PEDIDO ESTA EN CAMINO!");
+                    alert("YOUR ORDER IS ON THE WAY!");
                     window.location.href = "http://localhost:3000";
                     
                 } else {
-                    alert("Ha habido un error, vuelva a intentarlo");
+                    alert("There was an error, please try again");
                 }
             });
     }
