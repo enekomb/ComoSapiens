@@ -1,6 +1,7 @@
 {
-  "name": "api",
+  "name": "comosapiens-api",
   "version": "1.0.0",
+  "description": "Burger Order Management System - API Server",
   "private": true,
   "scripts": {
     "start": "nodemon ./bin/www",
