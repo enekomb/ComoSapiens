@@ -70,77 +70,6 @@ npm run dev
 
 🎉 **That's it!** Open your browser to `http://localhost:3000` and start building burgers!
 
-## 📖 Detailed Installation & Usage
-
-### Installation Options
-
-#### Option 1: Consolidated Installation (Recommended)
-
-Install dependencies for both API and Client with a single command:
-
-```bash
-# Clone the repository
-git clone https://github.com/enekomb/ComoSapiens.git
-cd ComoSapiens
-
-# Install all dependencies
-npm run install-all
-```
-
-#### Option 2: Manual Installation
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/enekomb/ComoSapiens.git
-cd ComoSapiens
-
-# 2. Backend Setup
-cd api
-npm install
-cp .env.example .env
-
-# 3. Database Setup
-npx prisma generate
-npx prisma migrate dev
-node prisma/seed.js
-
-# 4. Frontend Setup
-cd ../client
-npm install
-```
-
-### Running the Application
-
-#### Option 1: Using Root Scripts (Recommended)
-
-Start both servers from the root directory:
-
-```bash
-# Start both API and Client simultaneously
-npm run dev
-
-# Or start individually:
-npm run start:api      # API server only (port 9000)
-npm run start:client   # Client only (port 3000)
-
-# Build for production
-npm run build:client
-```
-
-> **Note**: The `dev` script uses `concurrently` which works on all platforms including Windows.
-
-#### Option 2: Manual Startup
-
-```bash
-# Terminal 1 - API Server
-cd api
-npm start              # Runs on http://localhost:9000
-
-# Terminal 2 - Client App
-cd client
-npm start              # Runs on http://localhost:3000
-```
-
 ## 🔐 Environment Setup
 
 ### Environment Variables
@@ -248,7 +177,7 @@ This application implements several security best practices:
 
 This project is licensed under the ISC License - see the [LICENSE](LICENSE) file for details.
 
-Copyright (c) 2026 Eneko Mombela
+Copyright (c) 2026 Eneko Muñoz
 
 ## 🤝 Contributing
 
@@ -256,7 +185,7 @@ Contributions, issues, and feature requests are welcome! Feel free to check the 
 
 ## 👨‍💻 Author
 
-**Eneko Mombela**
+**Eneko Muñoz**
 - GitHub: [@enekomb](https://github.com/enekomb)
 
 ---
