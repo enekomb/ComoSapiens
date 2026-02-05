@@ -60,10 +60,12 @@ cd ..
 
 ### 3. Start Development Servers
 
-**Option A: Start both servers simultaneously**
+**Option A: Start both servers simultaneously (WSL/Unix only)**
 ```bash
 npm run start:dev
 ```
+
+> **Note**: This command uses Unix shell syntax (`&`) and requires bash/sh. It works on WSL, Linux, and macOS, but not on Windows Command Prompt or PowerShell.
 
 **Option B: Start servers individually**
 ```bash
@@ -151,7 +153,7 @@ After installation, verify everything works:
 
 - [Node.js OpenSSL Legacy Provider](https://nodejs.org/api/cli.html#--openssl-legacy-provider)
 - [Nodemon Documentation](https://nodemon.io/)
-- [React Scripts](https://create-react-app.dev/)
+- [Create React App Documentation](https://create-react-app.dev/docs/getting-started/)
 
 ---
 

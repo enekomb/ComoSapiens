@@ -85,11 +85,14 @@ npm run start:api
 npm run start:client
 
 # Start both in development mode (runs in background)
+# Note: This uses Unix/WSL shell syntax and requires bash/sh
 npm run start:dev
 
 # Build client for production
 npm run build:client
 ```
+
+> **Note for Windows users**: The `start:dev` script uses Unix-specific shell syntax (`&`). On Windows Command Prompt or PowerShell, use the individual `start:api` and `start:client` commands in separate terminals instead.
 
 ### Option 2: Manual Startup
 

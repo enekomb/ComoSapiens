@@ -10,6 +10,9 @@
     "start:dev": "npm start --prefix api & npm start --prefix client",
     "build:client": "npm run build --prefix client"
   },
+  "engines": {
+    "node": ">=14.0.0"
+  },
   "keywords": [
     "burger",
     "order",
