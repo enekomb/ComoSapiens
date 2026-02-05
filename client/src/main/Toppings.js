@@ -1,21 +1,20 @@
 import { Link } from "react-router-dom";
 import "./styles/next-prev.css"
-import { useState, useEffect } from "react";
 
 function Toppings({total, product, sales, setSales, selected, setSelected}) {
 
     // {bread:{},meat:{},toppings:[],drinks:[]}
     function setTotalPrice(e, i){
         let array = {...selected};
-        if(array[i] == false){
+        if(array[i] === false){
             array[i] = true
         } else {
             array[i] = false
         }
         setSelected(array)
         let obj = {...sales};
-        if(obj.toppings==undefined){
-            obj.toppings = [{name: e.name, price: e.price, img: e.img}]
+        if(obj.toppings===undefined){
+            obj.toppings = [{id: e.id, name: e.name, price: e.price, img: e.img}]
         } else {
             let foundPosition = -1;
             obj.toppings.forEach((element, i) => {
@@ -27,7 +26,7 @@ function Toppings({total, product, sales, setSales, selected, setSelected}) {
             if (foundPosition !== -1){
                 obj.toppings.splice(foundPosition, 1)
             } else {
-                obj.toppings.push({name: e.name, price: e.price, img: e.img})
+                obj.toppings.push({id: e.id, name: e.name, price: e.price, img: e.img})
             }
         }
        
@@ -42,7 +41,7 @@ function Toppings({total, product, sales, setSales, selected, setSelected}) {
                     
                     return (
 
-                        <div onClick={()=>setTotalPrice(e, i)} className="cards" style={selected[i] == true ? {backgroundColor: "blue"}: {}} >
+                        <div key={e.id} onClick={()=>setTotalPrice(e, i)} className="cards" style={selected[i] === true ? {backgroundColor: "blue"}: {}} >
                             <img src={e.img} alt={e.name} />
 
                             <h2>{e.name}</h2>
