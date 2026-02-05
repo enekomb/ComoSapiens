@@ -1,18 +1,15 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
 
-router.get("/", function (request, response) {
-    let db = request.app.locals.db;
-    db.collection("products")
-        .find()
-        .toArray(function (err, datos) {
-            if (err != undefined) {
-                console.log(err);
-                response.send({ mensaje: "error: " + err });
-            } else {
-                response.send(datos);
-            }
-        });
+router.get("/", async function (request, response) {
+  const prisma = request.app.locals.prisma;
+  try {
+    const data = await prisma.product.findMany();
+    response.send(data);
+  } catch (err) {
+    console.error(err);
+    response.status(500).send({ message: "Error: " + err });
+  }
 });
 
 module.exports = router;

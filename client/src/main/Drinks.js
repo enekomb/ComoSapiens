@@ -35,7 +35,7 @@ function Drinks({total, product, sales, setSales, aSelected, setASelected}) {
     }
     return (
         <>
-        <h2 className="title">CHOOSE AL THE DRINKS YOU WANT</h2>
+        <h2 className="title">CHOOSE ALL THE DRINKS YOU WANT</h2>
             <div className="container">
                 {product.map((e,i) => {
                     

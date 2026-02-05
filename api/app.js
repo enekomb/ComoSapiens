@@ -1,34 +1,28 @@
-var createError = require("http-errors");
-var express = require("express");
-var path = require("path");
-var cookieParser = require("cookie-parser");
-var logger = require("morgan");
-var cors = require("cors");
+require("dotenv").config();
+const createError = require("http-errors");
+const express = require("express");
+const path = require("path");
+const cookieParser = require("cookie-parser");
+const logger = require("morgan");
+const cors = require("cors");
+const helmet = require("helmet");
+const { PrismaClient } = require("@prisma/client");
 
-// var indexRouter = require("./routes/index");
-var salesRouter = require("./routes/sales");
-var ordersRouter = require("./routes/order");
+const salesRouter = require("./routes/sales");
+const ordersRouter = require("./routes/order");
 
-const mongodb = require("mongodb");
+const app = express();
+const prisma = new PrismaClient();
 
-var app = express();
-
-const MongoClient = mongodb.MongoClient;
-
-MongoClient.connect(
-    "mongodb+srv://eneko:1234@cluster0.nvanm.mongodb.net/myFirstDatabase?retryWrites=true&w=majority",
-    function (err, client) {
-        if (err !== undefined) {
-            console.log("hey", err);
-        } else {
-            app.locals.db = client.db("Data");
-        }
-    }
-);
+// Make Prisma client available to routes
+app.locals.prisma = prisma;
 
 // view engine setup
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "jade");
+
+// Security middleware
+app.use(helmet());
 app.use(cors());
 
 app.use(logger("dev"));
