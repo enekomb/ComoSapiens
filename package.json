@@ -4,7 +4,9 @@
   "description": "Burger Order Management System",
   "private": true,
   "scripts": {
+    "install-all": "npm install --prefix api && npm install --prefix client",
     "install:all": "npm install --prefix api && npm install --prefix client",
+    "dev": "concurrently \"npm start --prefix api\" \"npm start --prefix client\"",
     "start:api": "npm start --prefix api",
     "start:client": "npm start --prefix client",
     "start:dev": "npm start --prefix api & npm start --prefix client",
@@ -19,5 +21,8 @@
     "management"
   ],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
 }
