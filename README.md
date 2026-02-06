@@ -1,193 +1,195 @@
-# 🍔 ComoSapiens - Burger Order Management System
+# ComoSapiens 🍔
 
-![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Express.js](https://img.shields.io/badge/Express.js-404D59?style=for-the-badge&logo=express)
-![SQLite](https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white)
+[![License: ISC](https://img.shields.io/badge/License-ISC_2026-blue.svg)](https://opensource.org/licenses/ISC)
+[![Node.js](https://img.shields.io/badge/Node.js-18+-339933.svg?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express-4.16-000000.svg?logo=express&logoColor=white)](https://expressjs.com/)
+[![React](https://img.shields.io/badge/React-18.2.0-61DAFB.svg?logo=react&logoColor=black)](https://reactjs.org/)
+[![Prisma](https://img.shields.io/badge/Prisma-5.22-2D3748.svg?logo=prisma&logoColor=white)](https://www.prisma.io/)
+[![SQLite](https://img.shields.io/badge/SQLite-3-003B57.svg?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
 
-## 💡 What is ComoSapiens?
+> **ComoSapiens** is a full‑stack burger ordering and management platform where customers build fully customized burgers while the system tracks products, prices, and sales in a relational database.
 
-**ComoSapiens** is a modern, full-stack burger ordering platform that transforms the way customers build their perfect meal. The application provides an intuitive interface for selecting bread types, meats, toppings, and drinks, with real-time price calculation and seamless order management—all powered by a robust REST API and persistent database storage.
-
-## 🚀 Tech Stack
-
-### Backend
-- **Node.js** + **Express.js** - REST API server
-- **Prisma ORM** - Modern database toolkit
-- **SQLite** - Lightweight, serverless database
-- **Helmet** - Security middleware for HTTP headers
-- **CORS** - Cross-origin resource sharing
-- **dotenv** - Environment variable management
-
-### Frontend
-- **React 17** - UI component library
-- **React Router v6** - Client-side routing
-- **CSS3** - Modern styling
-
-## ✨ Key Features
-
-- 🍞 **Custom Burger Builder** - Choose from various bread types, meats, toppings, and drinks
-- 💰 **Real-time Price Calculation** - See your order total update as you make selections
-- 📦 **Order Management** - Submit and track custom orders with persistent storage
-- 📱 **Responsive Design** - Works seamlessly on desktop and mobile devices
-- 🔒 **Secure API** - Protected with Helmet.js and CORS configuration
-- 💾 **Database Persistence** - All products and orders stored in SQLite database
-- ⚡ **Fast & Lightweight** - Optimized performance with serverless database
-
-## 📋 Prerequisites
-
-Before running this application, make sure you have:
-- **Node.js** (v14 or higher, tested on v24)
-- **npm** (v6 or higher)
-
-### 🐧 WSL/Linux Users (Node v17+)
-
-If you're using Node.js v17 or higher on WSL/Linux, the client application includes the `--openssl-legacy-provider` flag to handle OpenSSL compatibility issues with older React applications.
-
-## ⚡ Quick Start
-
-Get ComoSapiens up and running in just a few commands:
-
-```bash
-# Clone the repository
-git clone https://github.com/enekomb/ComoSapiens.git
-cd ComoSapiens
-
-# Install all dependencies (both API and Client)
-npm run install-all
-
-# Set up the database
-cd api
-npx prisma generate
-npx prisma migrate dev
-node prisma/seed.js
-cd ..
-
-# Start the application
-npm run start:dev
-```
-
-🎉 **That's it!** Open your browser to `http://localhost:3000` and start building burgers!
-
-## 🔐 Environment Setup
-
-### Environment Variables
-
-The API uses environment variables for configuration. A template file is provided:
-
-```bash
-# Create your .env file from the template
-cd api
-cp .env.example .env
-```
-
-**`.env.example` includes:**
-```env
-# Database Configuration
-DATABASE_URL="file:./dev.db"
-
-# Server Configuration
-PORT=9000
-NODE_ENV=development
-```
-
-⚠️ **Important**: The `.env` file and `.db` files are excluded from Git via `.gitignore` to protect sensitive data.
-
-## 🛠️ Project Evolution
-
-ComoSapiens has undergone significant technical improvements to enhance maintainability and modern development practices:
-
-### 🗃️ Database Migration: MongoDB → SQLite
-- **Challenge**: Original implementation used MongoDB, which required additional infrastructure setup
-- **Solution**: Migrated to SQLite with Prisma ORM for a lightweight, serverless database solution
-- **Benefits**: 
-  - Zero configuration required
-  - Single file database (`.db`) 
-  - Perfect for development and small-to-medium deployments
-  - Type-safe database queries with Prisma
-
-### 🌍 Internationalization: Spanish → English
-- **Challenge**: Original codebase was written entirely in Spanish
-- **Solution**: Complete refactoring of all code, comments, and variable names to English
-- **Benefits**:
-  - International collaboration-ready
-  - Industry-standard codebase
-  - Better alignment with documentation and community resources
-
-These technical challenges demonstrate problem-solving capabilities, refactoring skills, and commitment to code quality and maintainability.
-
-## 🐛 Troubleshooting
-
-### nodemon: not found
-If you encounter `sh: 1: nodemon: not found`, ensure dependencies are installed:
-```bash
-cd api
-npm install
-```
-
-### ERR_OSSL_EVP_UNSUPPORTED (Node v17+)
-The client scripts now include the `--openssl-legacy-provider` flag by default to handle OpenSSL compatibility with Node.js v17+. No additional configuration needed.
-
-## 📁 Project Structure
-
-```
-ComoSapiens/
-├── api/                    # Backend Express server
-│   ├── prisma/            # Prisma schema and migrations
-│   │   ├── schema.prisma  # Database schema
-│   │   └── seed.js        # Database seed script
-│   ├── routes/            # API routes
-│   │   ├── order.js       # Product endpoints
-│   │   └── sales.js       # Order endpoints
-│   ├── app.js             # Express app configuration
-│   └── .env.example       # Environment variables template
-├── client/                 # Frontend React app
-│   ├── public/            # Static assets
-│   ├── src/               # React components
-│   │   ├── main/          # Main application components
-│   │   ├── error/         # Error handling components
-│   │   └── App.js         # Root component
-│   └── package.json       # Frontend dependencies
-├── LICENSE                # ISC License
-└── README.md             # This file
-```
-
-## 🔐 Security
-
-This application implements several security best practices:
-
-- **Environment Variables**: Sensitive configuration data (database URLs, API keys) are stored in `.env` files that are never committed to the repository
-- **Helmet.js**: Protects against common web vulnerabilities by setting secure HTTP headers
-- **CORS**: Configured to allow cross-origin requests only from trusted sources
-- **Input Validation**: All user inputs are validated before processing
-- **SQL Injection Protection**: Prisma ORM provides parameterized queries to prevent SQL injection attacks
-
-⚠️ **Important**: Never commit your `.env` file. Always use `.env.example` as a template and keep your actual credentials private.
-
-## 🛠 API Endpoints
-
-### Products
-- `GET /order` - Retrieve all available products (bread, meat, toppings, drinks)
-
-### Orders
-- `POST /sales` - Create a new order
-
-## 📝 License
-
-This project is licensed under the ISC License - see the [LICENSE](LICENSE) file for details.
-
-Copyright (c) 2026 Eneko Muñoz
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome! Feel free to check the issues page.
-
-## 👨‍💻 Author
-
-**Eneko Muñoz**
-- GitHub: [@enekomb](https://github.com/enekomb)
+_Live demo: Coming soon._
 
 ---
 
-Made with ❤️ and 🍔
+## 📘 Project Description
+
+**ComoSapiens** provides an end‑to‑end burger builder and order workflow.  
+Users compose orders by selecting bread, meat, toppings, and drinks, while the backend persists product catalogs and sales records using Prisma + SQLite and exposes a clean REST API to the React client.
+
+---
+
+## ✨ Key Features
+
+- **Custom Burger Builder**: Step‑by‑step flow to select bread, meats, toppings, and drinks.
+- **Real-Time Price Calculation**: Dynamic total calculation as selections change.
+- **Persistent Orders**: Orders are submitted to the API and stored as `Sale` records.
+- **Product Catalog Management**: Products are modeled as `Product` rows with type and price.
+- **Responsive UI**: React SPA with visual feedback and themed background.
+- **Secure API**: Helmet + CORS + environment-based configuration.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend**
+  - **React 18.2.0** with hooks
+  - **React Router 6** for multi-page flow (`/bread`, `/meat`, `/toppings`, `/drinks`, `/sales`)
+  - **CSS3** for layout and styling
+
+- **Backend**
+  - **Node.js 18+**
+  - **Express 4.16**
+  - **Helmet**, **CORS**, **morgan**, **cookie-parser**, **http-errors**
+
+- **Database**
+  - **SQLite 3** as embedded database
+  - **Prisma ORM 5.22** for schema, migrations and typed access
+  - Models:
+    - `Product` (`id`, `name`, `type`, `price`, `img`)
+    - `Sale` (`id`, `name`, `bread`, `meat`, `toppings`, `drinks`, `createdAt`)
+
+- **Developer Tooling**
+  - **concurrently** to run API and client together from root
+  - **nodemon** for hot-reloading the API
+  - **dotenv** + `.env.example` for configuration
+
+---
+
+## 🚀 Getting Started
+
+### ✅ Prerequisites
+
+- **Node.js** 18+ (project engines allow 14+, but it is tested with modern versions)
+- **npm**
+
+### 💾 Installation & Setup
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/enekomb/ComoSapiens.git
+   cd ComoSapiens
+   ```
+
+2. **Install all dependencies (API + client)**
+
+   ```bash
+   npm run install-all
+   # or
+   npm run install:all
+   ```
+
+3. **Configure environment variables (API)**
+
+   ```bash
+   cd api
+   cp .env.example .env
+   ```
+
+   Default configuration:
+
+   ```env
+   DATABASE_URL="file:./dev.db"
+   PORT=9000
+   NODE_ENV=development
+   ```
+
+4. **Initialize and seed the database**
+
+   ```bash
+   cd api
+   npm run db:generate   # npx prisma generate
+   npm run db:migrate    # npx prisma migrate dev
+   npm run db:seed       # node prisma/seed.js
+   cd ..
+   ```
+
+5. **Start the development environment**
+
+   From the project root:
+
+   ```bash
+   npm run start:dev
+   ```
+
+   This starts:
+   - API on `http://localhost:9000`
+   - React client on `http://localhost:3000`
+
+6. **Open the application**
+
+   Navigate to `http://localhost:3000` and walk through the burger builder flow.
+
+---
+
+## 🧩 Monorepo Scripts
+
+Root `package.json`:
+
+| **Command**          | **Description**                                              |
+|----------------------|--------------------------------------------------------------|
+| `npm run install-all`| Install dependencies for `api` and `client`                 |
+| `npm run install:all`| Alias for `install-all`                                      |
+| `npm run dev`        | Run API and client concurrently with `concurrently`         |
+| `npm run start:api`  | Start only the API server from root                         |
+| `npm run start:client` | Start only the React client from root                     |
+| `npm run start:dev`  | Start API and client (using shell `&`)                      |
+| `npm run build:client` | Build the React client for production                     |
+
+**API scripts** (`api/package.json`)
+
+```bash
+cd api
+npm start          # Start Express API with nodemon
+npm run node       # Start API with plain node
+npm run db:generate
+npm run db:migrate
+npm run db:seed
+```
+
+**Client scripts** (`client/package.json`)
+
+```bash
+cd client
+npm start          # Start React dev server
+npm run build      # Build for production
+npm test           # Run tests
+```
+
+---
+
+## 🔭 Future Enhancements
+
+- **Product management UI** for adding/editing products from the frontend.
+- **Order history dashboard** with filters by date and product type.
+- **Auth & roles** to separate staff vs. admin capabilities.
+- **Promotions & combos** (meal deals, discounts, vouchers).
+- **Exportable sales reports** (CSV/Excel) for accounting workflows.
+- **Docker-based local environment** for one-command onboarding.
+
+---
+
+## 📝 License
+
+This project is licensed under the **ISC License (2026)**.  
+See the `LICENSE` file in this repository for full details.
+
+---
+
+## 🌐 Other Projects & Portfolio
+
+- **CoWorkoholics** – Full‑stack coworking space management platform with real-time room booking and calendar views:  
+  `https://github.com/enekomb/CoWorkoholics`
+- **ComicSants** – Internal POS and inventory management system for hobby stores:  
+  `https://github.com/enekomb/ComicSants`
+- **HeroSearcher** – Superhero and villain search engine with favorites and stats:  
+  `https://github.com/enekomb/HeroSearcher`
+- **GitHub Portfolio** – Explore more projects and product case studies:  
+  `https://github.com/enekomb`
+
+---
+
+**Made with ❤️ as part of the ComoSapiens product suite.**
+
