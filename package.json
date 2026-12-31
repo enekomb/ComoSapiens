@@ -1,19 +1,16 @@
 {
   "name": "comosapiens",
   "version": "1.0.0",
-  "description": "Burger Order Management System",
+  "description": "Burger builder with a 3D preview",
   "private": true,
   "scripts": {
-    "install-all": "npm install --prefix api && npm install --prefix client",
     "install:all": "npm install --prefix api && npm install --prefix client",
-    "dev": "concurrently \"npm start --prefix api\" \"npm start --prefix client\"",
-    "start:api": "npm start --prefix api",
-    "start:client": "npm start --prefix client",
-    "start:dev": "npm start --prefix api & npm start --prefix client",
-    "build:client": "npm run build --prefix client"
+    "dev": "concurrently \"npm run dev --prefix api\" \"npm start --prefix client\"",
+    "build": "npm run build --prefix client",
+    "test": "npm test --prefix api"
   },
   "engines": {
-    "node": ">=14.0.0"
+    "node": ">=18"
   },
   "keywords": [
     "burger",

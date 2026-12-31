@@ -1,0 +1,113 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 85vh;
+  padding: 2rem 5% 3rem;
+  text-align: center;
+}
+
+.home-logo {
+  margin: 0;
+  filter: drop-shadow(0 8px 24px rgb(0 0 0 / 0.5));
+  font-size: clamp(3.5rem, 14vw, 6rem);
+  line-height: 1;
+}
+
+.home-name {
+  margin: 0.5rem 0 0.25rem;
+  background: linear-gradient(135deg, #ffe7a8, var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(2.2rem, 9vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.home-tagline {
+  max-width: 520px;
+  margin: 0 auto 1.5rem;
+  color: var(--muted-text);
+  font-size: clamp(0.95rem, 2.6vw, 1.1rem);
+  line-height: 1.5;
+}
+
+.home-hint {
+  margin-top: 1.5rem;
+  color: var(--muted-text);
+  font-size: 0.85rem;
+}
+
+.stages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 2rem;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  min-width: 68px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgb(30 20 6 / 0.6);
+  color: var(--muted-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.stage-emoji {
+  font-size: 1.5rem;
+}
+
+/* Start button: a bar that rolls to show its other face. */
+.flip-button {
+  position: relative;
+  width: 90vw;
+  max-width: 340px;
+  height: 3.6rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transform: perspective(1000px) translateZ(-26px);
+  transform-style: preserve-3d;
+  transition: transform 0.3s;
+}
+
+.flip-button:hover {
+  transform: perspective(1000px) translateZ(-26px) rotateX(-90deg);
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.flip-front {
+  background: var(--gold);
+  color: var(--ink);
+  transform: translateZ(26px);
+}
+
+.flip-back {
+  background: rgb(13 9 2 / 0.85);
+  color: var(--gold);
+  transform: rotateX(90deg) translateZ(26px);
+}
