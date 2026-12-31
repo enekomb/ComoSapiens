@@ -233,6 +233,11 @@ export const TEXTS = {
       eu: "Zerbaitek huts egin du. Saiatu berriro.",
       en: "Something went wrong. Please try again.",
     },
+    tooManyRequests: {
+      es: "Demasiados intentos seguidos. Espera un minuto.",
+      eu: "Saiakera gehiegi jarraian. Itxaron minutu bat.",
+      en: "Too many attempts in a row. Wait a minute.",
+    },
     offline: {
       es: "No hay conexión con el servidor. Inténtalo de nuevo.",
       eu: "Ez dago konexiorik zerbitzariarekin. Saiatu berriro.",

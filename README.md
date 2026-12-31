@@ -32,8 +32,7 @@ docker compose up
 
 The first time it takes a few minutes. Then open <http://localhost:8080>. Nobody will charge you for the burger. `docker compose down -v` deletes everything.
 
-Is port 8080 busy? `PORT=9090 docker compose up`. It is made to try it on your computer: before putting it on the internet, limit the
-requests that each visitor can make.
+Is port 8080 busy? `PORT=9090 docker compose up`. Each visitor has a limit of requests per minute, set in `docker/nginx.conf`.
 
 ## Without Docker
 
