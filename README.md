@@ -36,7 +36,7 @@ Is port 8080 busy? `PORT=9090 docker compose up`. Each visitor has a limit of re
 
 ## Without Docker
 
-Node.js 18 or later is needed. On Windows, write it in [WSL](https://learn.microsoft.com/windows/wsl/install) or in Git Bash.
+Node.js 22.12 or later is needed. On Windows, write it in [WSL](https://learn.microsoft.com/windows/wsl/install) or in Git Bash.
 
 ```bash
 npm install

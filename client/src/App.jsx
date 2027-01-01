@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { fetchProducts } from "./api";
+import { BASE_PATH } from "./basePath";
 import LanguageSwitch from "./i18n/LanguageSwitch";
 import { TEXTS } from "./i18n/texts";
 import useTranslate from "./i18n/useTranslate";
@@ -102,7 +103,7 @@ function App() {
   }
 
   return (
-    <BrowserRouter basename={process.env.PUBLIC_URL}>
+    <BrowserRouter basename={BASE_PATH}>
       <div className="app-shell">
         <header className="app-header">
           <LanguageSwitch />

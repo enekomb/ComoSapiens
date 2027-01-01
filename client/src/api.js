@@ -1,4 +1,6 @@
-const API_ADDRESS = `${process.env.PUBLIC_URL}/api`;
+import { BASE_PATH } from "./basePath";
+
+const API_ADDRESS = `${BASE_PATH}/api`;
 
 /** Error with the code that the server sends, or "unexpected" if it sends none. */
 export class ApiError extends Error {

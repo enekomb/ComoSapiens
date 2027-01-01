@@ -5,7 +5,7 @@ import { getProductName } from "./describeMenu";
 import { BURGER_FILLINGS, EXTRAS, listProducts } from "./menu";
 
 // The 3D code is only downloaded when a burger is going to be shown.
-const loadBurgerScene = () => import(/* webpackChunkName: "burger-3d" */ "../burger3d/burgerScene");
+const loadBurgerScene = () => import("../burger3d/burgerScene");
 
 /** Keeps the 3D scene in step with the menu. Returns the canvas and whether 3D is available. */
 function useBurgerScene(menu) {

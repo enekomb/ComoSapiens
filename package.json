@@ -10,7 +10,7 @@
     "test": "npm test --prefix api"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
   },
   "keywords": [
     "burger",
@@ -20,6 +20,6 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "concurrently": "^9.2.1"
   }
 }
